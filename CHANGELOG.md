@@ -3,6 +3,86 @@
 All notable changes to OpenZeekr are recorded here. OpenZeekr is a free, non-commercial
 clean-room app and is not affiliated with Zeekr.
 
+## [0.3.1] - 2026-12-02
+
+### Fixed
+- **Sign-in works again (login outage fix).** On 2 December 2026 a Zeekr server-side change started
+  rejecting the app's sign-in for everyone - the login step failed with an internal "user check" error.
+  The app had been identifying itself with an outdated app build-name and a placeholder ("emulator")
+  device name, which the server now blocks. It now presents a current app identity and your phone's real
+  device model, so sign-in succeeds again in every region. Thanks to the zeekr_ev_api community for
+  diagnosing the root cause.
+
+## [0.3.0] - 2026-11-25
+
+### Added
+- **A completely new look.** The whole app has been redesigned with a cleaner, more modern interface,
+  and a theme setting to pick Light, Dark, or Auto (follow the system). The classic dark cockpit look
+  is still available if you prefer it.
+- **Speed-camera HUD now works without a Waze key.** The fixed speed-camera overlay (from the open
+  GATSO / OpenStreetMap feeds, including Brazil) runs on its own - you no longer need a Waze API key
+  for it. A Waze key still adds the live police layer on top. The cluster shows "Cameras: N" in
+  cameras-only mode.
+- **Windshield / auxiliary HUD support.** Cars that route their secondary navigation projection to a
+  windshield (auxiliary) display, rather than the instrument cluster, are now supported for the HUD.
+
+### Fixed
+- **Android Auto no longer starts when you are not at the car.** It now starts only when your car's
+  Bluetooth is actually connected (and advertises Android Auto), so opening another app (e.g. the
+  official Zeekr app) while away from the car can no longer wake the head-unit link.
+- **Android Auto projection is far more robust.** The link to Android Auto is made self-clearing: if
+  the car's Wi-Fi drops or the projection goes silent, the connection is closed cleanly so Android Auto
+  frees up instead of getting stuck, and it reconnects on the next approach without needing a restart.
+
+## [0.2.9] - 2026-11-23
+
+### Added
+- **Animated car on the Vehicle tab (Zeekr 7GT and 7X).** For these models the Vehicle tab now shows a
+  rendered car, painted to match your car's real colour, that animates as you use the controls: doors,
+  windows, frunk and boot open and close, the headlight flash plays, and it shows motion and a charging
+  glow. It uses your car's steering side (right- or left-hand drive) so the near doors are the correct
+  ones. Other models keep the classic hero card, and more models will follow.
+- **Choose your own speed-camera feeds (Android Auto Enhancement).** The cluster camera and red-light
+  alerts now pull from a list of open GitHub feeds you can edit in the Android Auto tab - add your
+  region's feed (as owner/repo) with no app update needed. Brazil is included by default alongside the
+  existing Europe/Canada feed, thanks to apgneto's open Brazil camera dataset.
+
+## [0.2.8] - 2026-11-22
+
+### Added
+- **Android Auto Enhancement (optional, experimental; off by default).** A new tab that improves Android
+  Auto on the car's screen. It adds EV routing to Google Maps, so Maps plans your route around the battery
+  and charging, and it can show Waze police alerts on the instrument cluster in place of the secondary
+  map. It is opt-in behind a single on/off switch and needs Android 13 or newer. It only ever starts when
+  your car's Bluetooth connects and the head unit is a Zeekr - it only ever bootstraps against a Zeekr
+  head unit, so a stray Android Auto device just does nothing. The Android Auto certificate it needs is fetched and kept
+  current silently in the background; you are only shown a certificate button if it genuinely cannot be
+  read. The tab walks you through the one-time Android Auto setup (enable developer settings, turn off
+  Wireless Android Auto, start the Head unit server) with links to the guides.
+
+### Changed
+- **The bottom tab bar now scrolls sideways.** With the extra tab the navigation bar scrolls horizontally,
+  with left and right arrows that appear when there are more tabs off-screen, so every tab stays reachable
+  on any phone.
+
+### Fixed
+- **Sign-in no longer reverts your region to Europe.** On the Settings sign-in, choosing a non-EU region
+  (for example Australia / SEA) could silently snap back to EU the instant you tapped Sign in, so the app
+  logged in to the wrong servers and sign-in failed. Your chosen region is now kept. (#77)
+- **Norwegian wording for walk-away lock.** The texts said "bortgang" (which reads as "passing away")
+  instead of "avgang", with one approach line also phrased backwards. Corrected throughout. Thanks to
+  Arnfinn Bakke for the catch.
+- **Seat heating and cooling no longer snap back a level.** Cycling a seat through its levels quickly
+  (for example low to medium to high to off) could leave it stuck on an in-between level: a slightly
+  stale status update from the car would overwrite the level you had just set. The app now holds your
+  choice for a few seconds after you tap and sends a single command once the taps settle, so a fast
+  cycle to off goes straight to off. Thanks to David for the report.
+- **The fridge now stays on in the app.** The fridge on/off state was forgotten whenever you left the
+  Vehicle tab or the app went to the background, so the fridge tile snapped back to Off even though the
+  fridge was still running. People then re-toggled it to match, which sent a real Off to the car and
+  switched the actual fridge off. The on/off state is now remembered (like the temperature already was),
+  so it survives tab changes and restarts. (#79) Thanks to the testers who reported it.
+
 ## [0.2.7] - 2026-11-21
 
 ### Added

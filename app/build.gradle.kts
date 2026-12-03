@@ -21,8 +21,8 @@ android {
         applicationId = "com.openzeekr.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1903
-        versionName = "0.2.7-fab.3" // FORK-ONLY: <upstream>-fab.<n>; bump both per fork build (FORK-BUILD.md)
+        versionCode = 2401
+        versionName = "0.3.1-fab.1" // FORK-ONLY: <upstream>-fab.<n>; bump both per fork build (FORK-BUILD.md)
         // App-global secrets are baked in :core (SecretsConfig + BuildConfig live there).
     }
 
@@ -81,6 +81,10 @@ dependencies {
     // Shared BLE/DK/crypto/cloud logic (also carries okhttp/retrofit/serialization/
     // security-crypto/bouncycastle transitively via `api`).
     implementation(project(":core"))
+
+    // Wireless Android Auto manipulator (ported Java service + protobuf AA messages +
+    // Waze police HUD). Driven by the "Android Auto" Compose tab (AndroidAutoScreen).
+    implementation(project(":aa"))
 
     // Compose 1.8 (brings the new semantics-based autofill that can SAVE logins, #31). Bump to the
     // latest 1.8+ BOM your Studio/AndroidX offers if this one lags.
